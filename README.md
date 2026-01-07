@@ -21,6 +21,9 @@ https://github.com/keycloak-book-jp/keycloak-book-jp-v2/blob/main/README.md
 - コンテナの環境変数で `application.properties` を変更できるよう調整
 
 ## 動作のために必要な追加手順
+P.166、5.1.2 検証環境の構成のセットアップ他\
+メニュー画面には`http://localhost:5081`でアクセスする。
+
 P.169、5.1.3、表5.1.2\
 設定項目 `Valid redirect URIs` で、 `http://localhost:5081`, `http://05_client:8081`, `http://client:5081` を追加する。
 
