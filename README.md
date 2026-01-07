@@ -1,13 +1,31 @@
 # 書籍「認証と認可 Keycloak入門 OAuth/OpenID Connectに準拠したAPI認可とシングルサインオンの実現」第2版
-
 中村 雄一, 和田 広之, 田村 広平, 田畑 義之, 青柳 隆, 奥浦 航 (著)
 
-![001](https://github.com/user-attachments/assets/f1f4cb37-1a53-48d8-9e75-6568f98de124)
+本リポジトリは https://github.com/keycloak-book-jp/keycloak-book-jp-v2 をDocker Composeで動作するように改変したリポジトリです
 
-Keycloakの日本語書籍の第2版です。[こちら](https://www.amazon.co.jp/%E8%AA%8D%E8%A8%BC%E3%81%A8%E8%AA%8D%E5%8F%AF-Keycloak%E5%85%A5%E9%96%80-OpenID-Connect%E3%81%AB%E6%BA%96%E6%8B%A0%E3%81%97%E3%81%9FAPI%E8%AA%8D%E5%8F%AF%E3%81%A8-%E3%82%B7%E3%83%B3%E3%82%B0%E3%83%AB%E3%82%B5%E3%82%A4%E3%83%B3%E3%82%AA%E3%83%B3%E3%81%AE%E5%AE%9F%E7%8F%BE/dp/4865944362/)から購入可能です。
+## 元リポジトリのREADME
+https://github.com/keycloak-book-jp/keycloak-book-jp-v2/blob/main/README.md
 
-## 本書刊行後のフォローアップサイトについて
+## 改変点
+`05/sample-client/src/main/resources/application.properties`\
+`05/sample-resource-server/src/main/resources/application.properties`
+- Docker Compose に対応するために環境変数を書き換え
 
-本書の記載内容は、2025 年 2 月時点の情報を基にしています。刊行後、本書内容に補足やアップデート情報が必要となった場合は、下記のサイトにアップしますのでご参照ください。
+`05/sample-client/Dockerfile`\
+`05/sample-resource-server/Dockerfile`
+- 追加
 
-https://www.ric.co.jp/pdfs/contents/pdfs/1436_support.pdf
+`docker-compose.yaml`
+- 追加
+- keycloak コンテナ、postgres コンテナ、05_client コンテナ、05_resource コンテナ
+- コンテナの環境変数で `application.properties` を変更できるよう調整
+
+## 動作のために必要な追加手順
+P.169、5.1.3、表5.1.2\
+設定項目 `Valid redirect URIs` で、 `http://localhost:5081`, `http://05_client:8081`, `http://client:5081` を追加する。
+
+P.170、5.1.3、(5)クライアントIDとクライアントシークレットの共有\
+クライアントシークレットを `docker-compose.yaml` の `05_client` の環境変数 `KEYCLOAK_CLIENT_SECRET` に入れる。
+
+P.172、5.1.4、(3)クライアントIDとクライアントシークレットの共有\
+クライアントシークレットを `docker-compose.yaml` の `05_resource` の環境変数 `KEYCLOAK_CLIENT_SECRET` に入れる。
